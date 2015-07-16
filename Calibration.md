@@ -63,12 +63,12 @@ We also know that the total salaries paid by the company are: `470000`
 To compute the calibration estimator, we create the margin matrix, which contains the totals of the auxiliary variables. The format of the margin matrix is very similar to the margin table in the SAS macro "Calmar":
 
 ```
-  ## Calibration margins
-  mar1 <- c("categ",3,80,90,60)
-  mar2 <- c("sexe",2,140,90,0)
-  mar3 <- c("service",2,100,130,0)
-  mar4 <- c("salaire", 0, 470000,0,0)
-  margins <- rbind(mar1, mar2, mar3, mar4)
+## Calibration margins
+mar1 <- c("categ",3,80,90,60)
+mar2 <- c("sexe",2,140,90,0)
+mar3 <- c("service",2,100,130,0)
+mar4 <- c("salaire", 0, 470000,0,0)
+margins <- rbind(mar1, mar2, mar3, mar4)
 ```
 
 ```
