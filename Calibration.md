@@ -47,7 +47,8 @@ N <- 300
 
 The mean number of times employees go the movies each month can be estimated using the Horvitz-Thompson estimator:
 ```
-1/N * HTtotal(data_ex2$cinema, data_ex2$poids)
+> 1/N * HTtotal(data_ex2$cinema, data_ex2$poids)
+    1.666667
 ```
 
 ## Estimation using calibration on margins
@@ -71,11 +72,17 @@ To compute the calibration estimator, we create the margin matrix, which contain
 ```
 
 ```
-wCalesLin <- calibration(data=data_ex2, marginMatrix=margins, colWeights="poids"
+wCalesRaking <- calibration(data=data_ex2, marginMatrix=margins, colWeights="poids"
                            , method="raking", description=FALSE)
 ```
 
 Using the parameter `description=TRUE` would ouptut stats on the calibration method (distribution of initial v. calibrated weights).
+In our example, the calibrated weights are stored in vector `wCalesRaking`. We can now compute the calibration estimator:
+
+```
+> 1/N * HTtotal(data_ex2$cinema, wCalesRaking)
+   2.471917
+```
 
 ## Margins in percentage
 
