@@ -6,7 +6,7 @@ Let's perform a simple calibration on margins using _gaston_ and the example dat
 ```
 library(gaston)
 ```
-The example dataset is also loaded with gaston:
+The example dataset is loaded along with gaston:
 
 ```
 > data_ex2
