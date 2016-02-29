@@ -2,9 +2,9 @@
 
 ## Example survey
 
-Let's perform a simple calibration on margins using _gaston_ and the example dataset `data_ex2`. First, load _gaston_:
+Let's perform a simple calibration on margins using _gaston_ and the example dataset `data_ex2`. First, load _icarus_:
 ```
-library(gaston)
+library(icarus)
 ```
 The example dataset is loaded along with gaston:
 
