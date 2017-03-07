@@ -95,6 +95,26 @@ mar3_2 <- c("service",2,0.45,0.55,0)
 mar4_2 <- c("salaire", 0, 470000,0,0)
 margins_2 <- rbind(mar1_2, mar2_2, mar3_2, mar4_2)
 ```
+In this case, set parameter pct to TRUE when performing calibration:
+
+```
+wCalRakingPct <- calibration(data=data_ex2, marginMatrix=margins_2, colWeights="poids"
+                              , method="logit", description=FALSE, bounds=c(0.4,2.2), pct=TRUE)
+```
+
+As of version 0.3.0, Icarus also supports margins written as percentages adding up to 100:
+
+```
+mar1_3 <- c("categ",3,35,40,25)
+mar2_3 <- c("sexe",2,60,40,0)
+mar3_3 <- c("service",2,45,55,0)
+mar4_3 <- c("salaire", 0, 470000,0,0)
+margins_3 <- rbind(mar1_3, mar2_3, mar3_3, mar4_3)
+
+wCalRakingPct <- calibration(data=data_ex2, marginMatrix=margins_3, colWeights="poids"
+                              , method="logit", description=FALSE, bounds=c(0.4,2.2), pct=TRUE)
+
+```
 
 ## Using other distance functions
 
