@@ -6,7 +6,7 @@ Let's perform a simple calibration on margins using _gaston_ and the example dat
 ```
 library(icarus)
 ```
-The example dataset is loaded along with gaston:
+The example dataset is loaded along with icarus:
 
 ```
 > data_ex2
