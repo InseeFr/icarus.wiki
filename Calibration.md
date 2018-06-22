@@ -99,7 +99,8 @@ In this case, set parameter pct to TRUE when performing calibration:
 
 ```
 wCalRakingPct <- calibration(data=data_ex2, marginMatrix=margins_2, colWeights="poids"
-                              , method="logit", description=FALSE, bounds=c(0.4,2.2), pct=TRUE)
+                              , method="logit", description=FALSE, bounds=c(0.4,2.2), pct=TRUE
+                              , popTotal=N)
 ```
 
 As of version 0.3.0, Icarus also supports margins written as percentages adding up to 100:
@@ -112,7 +113,8 @@ mar4_3 <- c("salaire", 0, 470000,0,0)
 margins_3 <- rbind(mar1_3, mar2_3, mar3_3, mar4_3)
 
 wCalRakingPct <- calibration(data=data_ex2, marginMatrix=margins_3, colWeights="poids"
-                              , method="logit", description=FALSE, bounds=c(0.4,2.2), pct=TRUE)
+                              , method="logit", description=FALSE, bounds=c(0.4,2.2), pct=TRUE
+                              , popTotal=N)
 
 ```
 
