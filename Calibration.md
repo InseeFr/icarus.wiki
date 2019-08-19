@@ -47,7 +47,7 @@ N <- 300
 
 The mean number of times employees go the movies each month can be estimated using the Horvitz-Thompson estimator:
 ```
-> 1/N * HTtotal(data_ex2$movies, data_ex2$weight)
+> 1/N * HTtotal(data_employees$movies, data_ex2$weight)
     1.666667
 ```
 
