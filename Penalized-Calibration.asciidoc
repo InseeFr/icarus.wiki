@@ -13,7 +13,7 @@ One can refer to BOCCI, JEAN-FRANCOIS BEAUMONT–CYNTHIA. "Another look at ridge
 Say we want to perform calibration on the same margins than what we did on page xxx, but with a gap between the minimum and the maximum reweighting factor not exceeding 1.4. We can try a calibration with the logit method and bounds (0.6 ; 2.0):
 
 ```
-testTightLogit <- calibration(data=data_ex2, marginMatrix=margins, colWeights="poids"
+testTightLogit <- calibration(data=data_employees, marginMatrix=margins, colWeights="weight"
                               , method="logit", bounds=c(0.6,2.0), description=TRUE, popTotal = 230)
 ```
 
@@ -25,12 +25,12 @@ In calibAlgorithm(Xs, d, total, q, inverseDistance, updateParameters,  :
   No convergence
 ```
 
-Let's try to achieve this goal by using penalized calibration. Say that in our problem, we absolutely need an exact calibration on the variable "salaire", but we don't need to be exact on the other three variables. We write:
+Let's try to achieve this goal by using penalized calibration. Say that in our problem, we absolutely need an exact calibration on the variable "salary", but we don't need to be exact on the other three variables. We write:
 
 ```
 costs <- c(1,1,1,Inf)
 
-testPenalizedLogit <- calibration(data=data_ex2, marginMatrix=margins, colWeights="poids"
+testPenalizedLogit <- calibration(data=data_employees, marginMatrix=margins, colWeights="weight"
                               , costs=costs, gap=1.4, description=TRUE, popTotal=230)
 ```
 After a few iterations, we get the result in the log:
@@ -53,29 +53,29 @@ $Total
 Before calibration  After Calibration             Margin 
                230                230                230 
 
-$categ
+$category
   Before calibration After Calibration Margin
 1                110             92.77     80
 2                 70             84.08     90
 3                 50             53.15     60
 
-$sexe
+$sex
   Before calibration After Calibration Margin
 1                110             128.9    140
 2                120             101.1     90
 
-$service
+$department
   Before calibration After Calibration Margin
 1                130            110.14    100
 2                100            119.86    130
 
-$salaire
+$salary
 Before calibration  After Calibration             Margin 
             434000             470000             470000 
 
 ```
 
-In this example, calibration is indeed done exactly on the variable "salaire", and approximately on variables "categ", "sexe", and "service". For these last three variables, the estimates using the weights coming from the penalized procedure are closer to the margin than the initial Horvitz-Thompson estimate.
+In this example, calibration is indeed done exactly on the variable "salary", and approximately on variables "category", "sex", and "department". For these last three variables, the estimates using the weights coming from the penalized procedure are closer to the margin than the initial Horvitz-Thompson estimate.
 
 Finally, bear in mind that just like for calibration on margins, statistical results on penalized calibration only hold for sufficient sample sizes.
 
